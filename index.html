@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songho - Jeu de semailles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>SONGHO</h1>
+            <button id="themeToggle" class="theme-btn">Mode sombre</button>
+        </div>
+
+        <details class="manual">
+            <summary>Histoire et règles du Songho</summary>
+            <div class="manual-content">
+                <h2>Histoire</h2>
+                <p>Le Songho est un jeu de semailles pratiqué par les Ekang (Cameroun, Gabon, Guinée équatoriale).</p>
+                <h2>Règles</h2>
+                <ul>
+                    <li>2 joueurs, 7 cases chacun, 5 graines par case (70 graines au total).</li>
+                    <li>But : récolter au moins 40 graines.</li>
+                    <li>Sens horaire : droite -> gauche chez soi, puis gauche -> droite chez l'adversaire.</li>
+                    <li>Prise : si la dernière graine tombe dans une case adverse contenant 2, 3 ou 4 graines, on capture ces graines ainsi que les cases précédentes adverses valant 2,3,4 (prise à la chaîne).</li>
+                    <li>Case protégée : la première case adverse ne se prend pas seule (sauf si incluse dans une chaîne).</li>
+                    <li>Solidarité : si l'adversaire n'a plus de graines, vous devez lui en donner au moins 7 (sinon le maximum possible).</li>
+                    <li>Interdit : vider complètement le camp adverse annule la prise.</li>
+                    <li>Fin : victoire à 40+ graines, ou moins de 10 graines restantes, ou solidarité impossible.</li>
+                </ul>
+            </div>
+        </details>
+
+        <div id="modeSelection" class="mode-selection">
+            <input type="text" id="pseudoInput" placeholder="Votre pseudo" required>
+            <button id="btnLocal">Mode local (2 joueurs sur ce PC)</button>
+            <button id="btnOnline">Mode en ligne (avec chat)</button>
+        </div>
+
+        <div id="gameArea" style="display:none;">
+            <div id="game-status" class="game-status"></div>
+            <div class="board">
+                <div id="board-top" class="player2-row"></div>
+                <div id="board-bottom" class="player1-row"></div>
+            </div>
+            <div class="scores">
+                <span>Joueur 1 : <span id="score1">0</span></span>
+                <span>Joueur 2 : <span id="score2">0</span></span>
+            </div>
+            <div class="game-buttons">
+                <button id="reset">Nouvelle partie</button>
+                <button id="backToMenu">Changer de mode</button>
+            </div>
+
+            <div id="onlinePanels" style="display:none;">
+                <div class="chat-panel">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Message...">
+                        <button id="chatSend">Envoyer</button>
+                    </div>
+                </div>
+                <div class="players-panel">
+                    <strong>Joueurs en ligne</strong>
+                    <ul id="playersList"></ul>
+                    <button id="refreshPlayers">Actualiser</button>
+                </div>
+            </div>
+
+            <div id="helpMessages" class="help-messages"></div>
+        </div>
+
+        <div class="history-panel">
+            <h3>Historique des parties</h3>
+            <ul id="historyList"></ul>
+            <button id="clearHistory">Effacer l'historique</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
